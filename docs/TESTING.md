@@ -8,13 +8,20 @@ suite also compiles every public header independently as C and all public
 headers together as C++. Test executables keep `assert` enabled in Release so
 existing assertions are evaluated with `NDEBUG` build configurations.
 
-The suite consists of 36 behavior test programs, 54 standalone C header smoke
-tests and one C++ aggregate-header/link smoke test: 91 CTest entries total.
-The 36 behavior programs retain the original cases and add direct coverage for
+The previous recorded suite consisted of 36 behavior test programs, 54 standalone C header smoke
+tests and one C++ aggregate-header/link smoke test: 91 CTest entries. The current tree has 37 behavior programs and 92 CTest entries after adding the ring-distance differential test.
+The 37 behavior programs retain the original cases and add direct coverage for
 the previously uncovered operations. Differential references are separate
 from production code. Some oracle cases use `long double`; the available
 precision is implementation-dependent and does not constitute a formal error
 bound.
+
+`test_ring_distance_forward_u32.c` exercises valid capacities including 1 and
+`UINT32_MAX`, wrap and non-wrap pairs, invalid inputs with output preservation,
+and 100,000 fixed-seed pairs. Its independent reference performs the modular
+calculation in `uint64_t` and checks the inverse ring identity. GCC 16.1.0
+MinGW UCRT strict C99 Release full CTest passed 92/92 (7.17 s); MSVC
+19.42.34444 strict Release targeted CTest passed 1/1 (0.21 s).
 
 ## Reproduce
 

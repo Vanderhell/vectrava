@@ -429,9 +429,9 @@ Each entry states the public symbol, implementation unit, contract, edge/failure
 
 **Implementation unit:** src/vectrava_ring_distance_forward_u32.c
 
-**Purpose and contract:** Return forward distance from one valid ring index to another.
+**Purpose and contract:** Return `(to - from) modulo capacity`. Requires `capacity > 0` and `from,to < capacity`. A valid result is less than capacity. NULL output or invalid values fail without changing the output.
 
-**Executable test cases:** [`test_api_gaps.c`](../tests/test_api_gaps.c)
+**Executable test cases:** [`test_api_gaps.c`](../tests/test_api_gaps.c), [`test_ring_distance_forward_u32.c`](../tests/test_ring_distance_forward_u32.c)
 
 
 

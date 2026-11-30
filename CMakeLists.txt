@@ -123,6 +123,7 @@ if(VECTRAVA_BUILD_TESTS)
         quat_small_angle_update_q
         range_contains_i32
         range_distance_i32
+        ring_distance_forward_u32
         rotation_matrix2_from_angle_q
         rotation_matrix3_transpose_q
         span_contains_offset_u32

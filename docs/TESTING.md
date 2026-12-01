@@ -85,7 +85,7 @@ bounds. Individual test inputs and thresholds are in the test sources.
 Historical evidence: an earlier source revision was run on an ESP32-S3 at
 240 MHz with Arduino-ESP32 3.3.10. It covered selected bearing, vector-rotation
 and quaternion identity checks only. It did not exercise the complete public
-surface and is not evidence for this migrated revision.
+surface and is not evidence for the current source.
 
 Current revision: **HW NOT VERIFIED**. Current API-wide target testing, cycle
 measurements, isolated flash/static-RAM contribution and stack measurements

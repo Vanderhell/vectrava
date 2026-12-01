@@ -62,7 +62,7 @@ target_link_libraries(your_firmware PRIVATE Vectrava::Vectrava)
 
 ## Validation status
 
-The audit suite directly calls all 52 public functions. The local host matrix and current ESP32-S3 status are recorded in [Testing](docs/TESTING.md). Earlier ESP32-S3 checks cover selected numeric paths only; they are historical evidence and do not establish complete API validation on the migrated revision. Current embedded cycles and isolated footprint are not claimed without a new measurement.
+The audit suite directly calls all 52 public functions. The local host matrix and current ESP32-S3 status are recorded in [Testing](docs/TESTING.md). Earlier ESP32-S3 checks cover selected numeric paths only; they are historical evidence and do not establish complete API validation of the current source. Current embedded cycles and isolated footprint are not claimed without a new measurement.
 
 ## License
 

@@ -31,6 +31,13 @@ clamped final endpoint, null input and invalid-count output preservation.
 MSVC 19.42.34444.0 targeted Debug and Release CTest passed 1/1 each after the
 addition.
 
+`test_circle_aabb_overlap_i32.c` and `test_sphere_aabb_overlap_i32.c` each
+exercise 100,000 fixed-seed full-width inputs plus bounded exhaustive cases.
+Their references sum squared axis gaps with explicit overflow detection,
+separately from production's remaining-radius-budget calculation. Added
+`INT32_MIN`/`INT32_MAX` and `UINT32_MAX` radius boundary vectors. MSVC
+19.42.34444.0 strict Debug and Release CTest passed both tests (2/2 each).
+
 `test_ring_distance_forward_u32.c` exercises valid capacities including 1 and
 `UINT32_MAX`, wrap and non-wrap pairs, invalid inputs with output preservation,
 and 100,000 fixed-seed pairs. Its independent reference performs the modular

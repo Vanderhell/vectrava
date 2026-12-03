@@ -27,6 +27,17 @@ static uint32_t rng(void) {
 static int32_t signed32(uint32_t x) {
     return x <= INT32_MAX ? (int32_t)x : (int32_t)((int64_t)x - INT64_C(4294967296));
 }
+static uint64_t reference_ratio_round_even_u64(uint64_t numerator, uint32_t denominator)
+{
+    uint64_t quotient = numerator / denominator;
+    const uint64_t remainder = numerator % denominator;
+    const uint64_t twice_remainder = remainder * UINT64_C(2);
+    if (twice_remainder > denominator ||
+        (twice_remainder == denominator && (quotient & UINT64_C(1)) != 0u)) {
+        ++quotient;
+    }
+    return quotient;
+}
 static uint64_t round_even(long double x) {
     long double q = floorl(x), r = x-q;
     uint64_t n=(uint64_t)q;
@@ -127,6 +138,26 @@ int main(void) {
     }
     assert(vectrava_tof_distance_from_time_q(1000,343000,&u64) && u64==171500u);
     assert(vectrava_tof_time_from_distance_q(171500,343000,&u64) && u64==1000u);
+    /* Exact integer oracle: 2 * distance_um * 1000 / speed_mm_per_s. */
+    {
+        uint32_t iteration;
+        uint64_t actual = UINT64_C(0x123456789);
+        assert(vectrava_tof_time_from_distance_q(0u, 1u, &actual) && actual == 0u);
+        assert(vectrava_tof_time_from_distance_q(UINT32_MAX, UINT32_MAX, &actual));
+        assert(actual == reference_ratio_round_even_u64((uint64_t)UINT32_MAX * 2000u, UINT32_MAX));
+        actual = UINT64_C(0x123456789);
+        assert(!vectrava_tof_time_from_distance_q(UINT32_MAX, 0u, &actual) &&
+              actual == UINT64_C(0x123456789));
+        assert(!vectrava_tof_time_from_distance_q(1u, 1u, NULL));
+        for (iteration = 0u; iteration < UINT32_C(100000); ++iteration) {
+            const uint32_t distance = rng();
+            const uint32_t speed = rng() | 1u;
+            const uint64_t numerator = (uint64_t)distance * UINT64_C(2000);
+            const uint64_t expected = reference_ratio_round_even_u64(numerator, speed);
+            assert(vectrava_tof_time_from_distance_q(distance, speed, &actual));
+            assert(actual == expected);
+        }
+    }
     assert(vectrava_q_hypot3(3,4,12,&i32) && i32==13);
     i32=7; assert(!vectrava_q_hypot3(INT32_MIN,INT32_MIN,INT32_MIN,&i32) && i32==7);
 

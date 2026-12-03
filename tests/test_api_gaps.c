@@ -96,6 +96,35 @@ int main(void) {
     assert(vectrava_ring_distance_forward_u32(UINT32_MAX-1u,1u,UINT32_MAX,&u32) && u32==2u);
     assert(vectrava_segment_progress_q(0,0,100,0,50,20,&u32) && u32==32768u);
     assert(vectrava_trajectory_segment_select_u32(knots,3,10,&si) && si==1u);
+    /* Check interval selection against a linear scan for sorted uint32 knots. */
+    {
+        unsigned trial;
+        for (trial=0u; trial<100000u; ++trial) {
+            uint32_t generated[512];
+            const size_t count=(size_t)(2u+(rng()%511u));
+            const uint32_t query=rng();
+            size_t expected=0u, got=(size_t)99u, k;
+            for (k=0u; k<count; ++k) generated[k]=(uint32_t)(k*4u+(rng()&1u));
+            if (query<generated[0]) expected=0u;
+            else if (query>=generated[count-1u]) expected=count-2u;
+            else {
+                size_t linear=0u;
+                while (linear+1u<count && generated[linear+1u]<=query) ++linear;
+                expected=linear;
+            }
+            assert(vectrava_trajectory_segment_select_u32(generated,count,query,&got));
+            assert(got==expected);
+            {
+                const size_t knot=(size_t)(rng()%count);
+                assert(vectrava_trajectory_segment_select_u32(generated,count,generated[knot],&got));
+                expected=(knot==count-1u)?count-2u:knot;
+                assert(got==expected);
+            }
+        }
+        si=99u;
+        assert(!vectrava_trajectory_segment_select_u32(knots,1u,10u,&si) && si==99u);
+        assert(!vectrava_trajectory_segment_select_u32(NULL,3u,10u,&si) && si==99u);
+    }
     assert(vectrava_tof_distance_from_time_q(1000,343000,&u64) && u64==171500u);
     assert(vectrava_tof_time_from_distance_q(171500,343000,&u64) && u64==1000u);
     assert(vectrava_q_hypot3(3,4,12,&i32) && i32==13);

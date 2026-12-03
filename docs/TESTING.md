@@ -24,6 +24,13 @@ failures preserve the output. MSVC 19.42.34444.0 targeted Debug and Release
 CTest each passed 1/1 after this addition; this result is targeted, not a new
 full-suite result.
 
+The same API-gap test compares `vectrava_trajectory_segment_select_u32` with
+a linear scan for another 100,000 fixed-seed queries, using sorted `uint32_t`
+knot arrays of 2..512 elements. It also checks exact knot selection, the
+clamped final endpoint, null input and invalid-count output preservation.
+MSVC 19.42.34444.0 targeted Debug and Release CTest passed 1/1 each after the
+addition.
+
 `test_ring_distance_forward_u32.c` exercises valid capacities including 1 and
 `UINT32_MAX`, wrap and non-wrap pairs, invalid inputs with output preservation,
 and 100,000 fixed-seed pairs. Its independent reference performs the modular

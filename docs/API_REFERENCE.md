@@ -15,11 +15,6 @@ Each entry states the public symbol, implementation unit, contract, edge/failure
 
 **Executable test cases:** [`test_api_gaps.c`](../tests/test_api_gaps.c)
 
-The test compares 100,000 fixed-seed queries over strictly increasing lists
-of 2..255 knots against a linear-scan reference, including exact knot values,
-full-range queries, and invalid-input output preservation. Observed verification
-is listed in [TESTING.md](TESTING.md).
-
 
 
 
@@ -259,6 +254,7 @@ is listed in [TESTING.md](TESTING.md).
 
 ## include/vectrava/geometry/piecewise_segment_index_i32.h
 
+
 **Public symbol:** vectrava_piecewise_segment_index_i32
 
 **Implementation unit:** src/vectrava_piecewise_segment_index_i32.c
@@ -266,6 +262,12 @@ is listed in [TESTING.md](TESTING.md).
 **Purpose and contract:** Find clamped interval i for strictly increasing points[].input, count 2..255. Segment i spans knot i to i+1; exact interior knots select the segment to their right, and endpoints/outside clamp to [0,count-2].
 
 **Executable test cases:** [`test_api_gaps.c`](../tests/test_api_gaps.c)
+
+The test compares 100,000 fixed-seed queries over strictly increasing lists
+of 2..255 knots against a linear-scan reference, including exact knot values,
+full-range queries, and invalid-input output preservation. Observed verification
+is listed in [TESTING.md](TESTING.md).
+
 
 
 
@@ -570,6 +572,12 @@ is listed in [TESTING.md](TESTING.md).
 **Purpose and contract:** Select interval i in strictly increasing time_knots[0..count-1]. Exact interior knots select the interval to their right; endpoints clamp to the first/last segment. count must be at least 2.
 
 **Executable test cases:** [`test_api_gaps.c`](../tests/test_api_gaps.c)
+
+Coverage includes a 100,000-query deterministic comparison to a linear-scan
+reference over sorted knot arrays of 2..512 elements, exact-knot behavior,
+and invalid-input output preservation. See [TESTING.md](TESTING.md) for the
+executed configuration and result.
+
 
 
 

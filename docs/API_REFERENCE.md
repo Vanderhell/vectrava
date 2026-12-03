@@ -15,6 +15,11 @@ Each entry states the public symbol, implementation unit, contract, edge/failure
 
 **Executable test cases:** [`test_api_gaps.c`](../tests/test_api_gaps.c)
 
+The test compares 100,000 fixed-seed queries over strictly increasing lists
+of 2..255 knots against a linear-scan reference, including exact knot values,
+full-range queries, and invalid-input output preservation. Observed verification
+is listed in [TESTING.md](TESTING.md).
+
 
 
 

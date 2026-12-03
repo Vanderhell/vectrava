@@ -59,6 +59,40 @@ int main(void) {
     assert(vectrava_calibrate_piecewise_i32(cp,3,5,&i32) && i32==8);
     assert(vectrava_calibrate_piecewise_i32(cp,3,30,&i32) && i32==20);
     assert(vectrava_piecewise_segment_index_i32(cp,3,10,&u8) && u8==1);
+    /* Compare the binary-search API to a linear scan on deterministic,
+     * strictly increasing knot sets across its complete uint8 count range. */
+    {
+        unsigned trial;
+        for (trial=0u; trial<100000u; ++trial) {
+            vectrava_calibration_point_i32 generated[255];
+            const uint8_t count=(uint8_t)(2u+(rng()%254u));
+            const int32_t query=signed32(rng());
+            uint8_t expected=0u, got=99u;
+            unsigned k;
+            for (k=0u; k<count; ++k) {
+                generated[k].input=(int32_t)(-1000000+(int32_t)k*4096+(int32_t)(rng()&2047u));
+                generated[k].output=(int32_t)k;
+            }
+            if (query<=generated[0].input) expected=0u;
+            else if (query>=generated[count-1u].input) expected=(uint8_t)(count-2u);
+            else {
+                unsigned linear=0u;
+                while (linear+1u<count && generated[linear+1u].input<=query) ++linear;
+                expected=(uint8_t)linear;
+            }
+            assert(vectrava_piecewise_segment_index_i32(generated,count,query,&got));
+            assert(got==expected);
+            if (query>generated[0].input && query<generated[count-1u].input) {
+                const unsigned knot=(unsigned)(rng()%count);
+                assert(vectrava_piecewise_segment_index_i32(generated,count,generated[knot].input,&got));
+                expected=(knot==0u)?0u:(knot>=count-1u)?(uint8_t)(count-2u):(uint8_t)knot;
+                assert(got==expected);
+            }
+        }
+        u8=99u;
+        assert(!vectrava_piecewise_segment_index_i32(cp,1u,10,&u8) && u8==99u);
+        assert(!vectrava_piecewise_segment_index_i32(NULL,3u,10,&u8) && u8==99u);
+    }
     assert(vectrava_ring_distance_forward_u32(UINT32_MAX-1u,1u,UINT32_MAX,&u32) && u32==2u);
     assert(vectrava_segment_progress_q(0,0,100,0,50,20,&u32) && u32==32768u);
     assert(vectrava_trajectory_segment_select_u32(knots,3,10,&si) && si==1u);

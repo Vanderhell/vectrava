@@ -16,6 +16,14 @@ from production code. Some oracle cases use `long double`; the available
 precision is implementation-dependent and does not constitute a formal error
 bound.
 
+`test_api_gaps.c` also checks `vectrava_piecewise_segment_index_i32` against
+an independent linear scan for 100,000 fixed-seed inputs. Generated knot lists
+cover counts 2 through 255, strictly increasing inputs, exact-knot behavior,
+and queries across the full `int32_t` range. Invalid count and null-input
+failures preserve the output. MSVC 19.42.34444.0 targeted Debug and Release
+CTest each passed 1/1 after this addition; this result is targeted, not a new
+full-suite result.
+
 `test_ring_distance_forward_u32.c` exercises valid capacities including 1 and
 `UINT32_MAX`, wrap and non-wrap pairs, invalid inputs with output preservation,
 and 100,000 fixed-seed pairs. Its independent reference performs the modular

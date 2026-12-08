@@ -181,7 +181,7 @@ Each entry states the public symbol, implementation unit, contract, edge/failure
 
 **Public type:** `vectrava_matrix2_q`
 
-**Purpose and representation:** Row-major 2×2 matrix with four signed 32-bit elements. The type carries no fractional-bit metadata; operations define the applicable scale.
+**Purpose and representation:** Row-major 2Ă—2 matrix with four signed 32-bit elements. The type carries no fractional-bit metadata; operations define the applicable scale.
 
 **Validation:** The header is compiled independently as C and included in the C++ aggregate-header smoke test. It has no callable operation of its own.
 
@@ -213,7 +213,7 @@ Each entry states the public symbol, implementation unit, contract, edge/failure
 
 **Public type:** `vectrava_matrix3_q`
 
-**Purpose and representation:** Row-major 3×3 matrix with nine signed 32-bit elements. The type carries no fractional-bit metadata; operations define the applicable scale.
+**Purpose and representation:** Row-major 3Ă—3 matrix with nine signed 32-bit elements. The type carries no fractional-bit metadata; operations define the applicable scale.
 
 **Validation:** The header is compiled independently as C and included in the C++ aggregate-header smoke test. It has no callable operation of its own.
 

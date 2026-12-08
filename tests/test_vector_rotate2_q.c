@@ -2,6 +2,7 @@
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 static uint32_t next(uint32_t *s){*s=*s*UINT32_C(1664525)+UINT32_C(1013904223);return *s;}
@@ -27,5 +28,5 @@ int main(void)
     for(i=0;i<5u;++i)for(j=0;j<5u;++j)for(p=0;p<sizeof phases/sizeof phases[0];++p)CHECK(check(edge[i],edge[j],phases[p],&maxe));
     for(i=0;i<1089u;++i){int16_t x=(int16_t)((int32_t)(i/33u)-16),y=(int16_t)((int32_t)(i%33u)-16);for(p=0;p<256u;++p)CHECK(check(x,y,(uint32_t)((uint64_t)p*UINT64_C(0x01000000)),&maxe));}
     for(n=0;n<500000u;++n)CHECK(check(as_i16(next(&seed)),as_i16(next(&seed)),next(&seed),&maxe));
-    printf("maximum_component_error_q15=%u\n",maxe);return maxe<=2u?0:1;
+    printf("maximum_component_error_q15=%" PRIu32 "\n",maxe);return maxe<=2u?0:1;
 }

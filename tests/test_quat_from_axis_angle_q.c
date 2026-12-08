@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
 
@@ -79,7 +80,7 @@ int main(void)
         if (error_x > max_trig_error) max_trig_error = error_x;
         CHECK(error_w <= 20u && error_x <= 20u);
     }
-    printf("axis-angle CORDIC maximum component error: %u Q1.30 codes\n", max_trig_error);
+    printf("axis-angle CORDIC maximum component error: %" PRIu32 " Q1.30 codes\n", max_trig_error);
 
     for (i = 0u; i < 10000u; ++i) {
         unsigned j;

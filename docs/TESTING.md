@@ -19,3 +19,10 @@ Test cases are maintained in the tests directory. Optional extended or compiler-
 - Direct API call scan: 52/52 public callable functions are called from test source compiled into a CTest-registered executable. This records direct call coverage; it is not branch or exhaustive correctness coverage.
 - Sanitizers: MSYS2 Clang 22.1.7, Debug, `-fsanitize=address,undefined` ? configure, build and all registered CTest tests passed.
 - Host matrix: GCC 16.1.0 and Clang 22.1.8 (Windows GNU target), Debug and Release; MSVC 19.42.34444.0, Debug and Release ? configure, build and CTest passed.
+
+## ESP32-S3 validation (2026-12-08)
+
+- Result: `VECTRAVA_HW_ALL_PASS`, 37/37 enabled test programs passed on ESP32-S3 rev v0.2 at 240 MHz.
+- Build: ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O3`; checks remain active with `-UNDEBUG`.
+- Fixed three test diagnostic format strings to use `PRIu32`, required by the Xtensa ABI. No production algorithm changed.
+- Full firmware image: 244,304 bytes. Per-API cycles and isolated library flash/RAM/stack usage were not measured.

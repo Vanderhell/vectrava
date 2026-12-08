@@ -14,6 +14,7 @@
 #include <vectrava/geometry/translate_point2_i32.h>
 #include <vectrava/geometry/waypoint_distance2_i32.h>
 #include <assert.h>
+#include <inttypes.h>
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>
@@ -196,6 +197,6 @@ int main(void) {
             else {i32=7;assert(!vectrava_q_hypot3(x,y,z,&i32)&&i32==7);}
         }
     }
-    printf("PASS: 15 previously untested APIs; 100000 full-range bearing/norm differentials; max bearing error=%u Q0.32 codes\n",max_bearing_error);
+    printf("PASS: 15 previously untested APIs; 100000 full-range bearing/norm differentials; max bearing error=%" PRIu32 " Q0.32 codes\n",max_bearing_error);
     return 0;
 }
